@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ebtehal Tamer Elshahhat — Data Analyst Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Crimson+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0a0a;--surface:#111111;--surface2:#181818;
+    --accent:#e8c547;--accent2:#4fc3a1;--text:#f0ece4;
+    --muted:#6b6b6b;--border:#222222;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Crimson Pro',serif;font-size:18px;line-height:1.6;overflow-x:hidden;cursor:none;}
+  .cursor{width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;}
+  .cursor-ring{width:32px;height:32px;border:1px solid rgba(232,197,71,0.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:transform 0.3s ease,width 0.3s,height 0.3s;}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:0.03;pointer-events:none;z-index:1000;}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid transparent;transition:border-color 0.3s,background 0.3s;}
+  nav.scrolled{background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);border-color:var(--border);}
+  .nav-logo{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.18em;color:var(--accent);text-transform:uppercase;}
+  .nav-links{display:flex;gap:36px;list-style:none;}
+  .nav-links a{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;color:var(--muted);text-decoration:none;text-transform:uppercase;transition:color 0.2s;}
+  .nav-links a:hover{color:var(--text);}
+
+  /* HERO */
+  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 60px 80px;position:relative;overflow:hidden;}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:80px 80px;}
+  .orb1{position:absolute;top:-200px;right:-100px;width:700px;height:700px;background:radial-gradient(circle,rgba(232,197,71,0.08) 0%,transparent 70%);animation:pulse 6s ease-in-out infinite;}
+  .orb2{position:absolute;bottom:-100px;left:200px;width:400px;height:400px;background:radial-gradient(circle,rgba(79,195,161,0.06) 0%,transparent 70%);animation:pulse 8s ease-in-out infinite reverse;}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:0.7}}
+  .h-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.3em;color:var(--accent);text-transform:uppercase;margin-bottom:20px;opacity:0;animation:up 0.8s ease forwards 0.3s;}
+  .h-name{font-family:'Playfair Display',serif;font-size:clamp(48px,7vw,100px);font-weight:900;line-height:0.92;letter-spacing:-0.02em;opacity:0;animation:up 0.8s ease forwards 0.5s;}
+  .h-name span{display:block;color:var(--accent);font-style:italic;}
+  .h-tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--accent2);text-transform:uppercase;margin-top:20px;opacity:0;animation:up 0.8s ease forwards 0.65s;}
+  .h-desc{font-size:19px;font-weight:300;color:rgba(240,236,228,0.7);max-width:520px;margin-top:24px;opacity:0;animation:up 0.8s ease forwards 0.75s;}
+  .h-badges{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px;opacity:0;animation:up 0.8s ease forwards 0.9s;}
+  .h-badge{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;padding:5px 13px;border:1px solid rgba(232,197,71,0.3);color:var(--accent);}
+  .scroll-hint{position:absolute;bottom:36px;right:60px;display:flex;align-items:center;gap:12px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;opacity:0;animation:up 0.8s ease forwards 1.1s;}
+  .sline{width:40px;height:1px;background:var(--muted);overflow:hidden;position:relative;}
+  .sline::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--accent);animation:sli 2s ease infinite;}
+  @keyframes sli{to{left:100%}}
+  @keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+  /* SECTIONS */
+  .sec{padding:120px 60px;max-width:1400px;margin:0 auto;}
+  .sec-lbl{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.3em;color:var(--accent2);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:14px;}
+  .sec-lbl::before{content:'';width:30px;height:1px;background:var(--accent2);}
+  .sec-h{font-family:'Playfair Display',serif;font-size:clamp(34px,4vw,58px);font-weight:700;line-height:1.1;margin-bottom:56px;}
+
+  /* ABOUT */
+  #about{border-top:1px solid var(--border);}
+  .about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:80px;align-items:start;}
+  .about-text p{font-size:18px;font-weight:300;color:rgba(240,236,228,0.8);line-height:1.85;margin-bottom:16px;}
+  .about-text p strong{color:var(--accent);font-weight:600;}
+  .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+  .stat{background:var(--surface);padding:26px;border:1px solid var(--border);position:relative;overflow:hidden;transition:border-color 0.3s;}
+  .stat:hover{border-color:var(--accent);}
+  .stat::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--accent);transition:height 0.4s;}
+  .stat:hover::before{height:100%;}
+  .stat-n{font-family:'Playfair Display',serif;font-size:46px;font-weight:900;color:var(--accent);line-height:1;margin-bottom:5px;}
+  .stat-l{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase;}
+
+  /* EXPERIENCE */
+  #experience{border-top:1px solid var(--border);}
+  .timeline{position:relative;}
+  .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border);}
+  .exp{padding-left:44px;margin-bottom:52px;position:relative;}
+  .exp::before{content:'';position:absolute;left:-4px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);transition:transform 0.3s;}
+  .exp:hover::before{transform:scale(1.5);}
+  .exp-hd{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:4px;}
+  .exp-role{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;}
+  .exp-period{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.14em;color:var(--accent2);text-transform:uppercase;padding:4px 10px;border:1px solid rgba(79,195,161,0.25);}
+  .exp-co{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;color:var(--accent);margin-bottom:12px;}
+  .exp-ul{list-style:none;}
+  .exp-ul li{font-size:15px;font-weight:300;color:rgba(240,236,228,0.7);margin-bottom:5px;padding-left:16px;position:relative;}
+  .exp-ul li::before{content:'—';position:absolute;left:0;color:var(--accent);font-size:12px;}
+
+  /* SKILLS */
+  #skills{border-top:1px solid var(--border);background:var(--surface);max-width:100%;padding:120px 0;}
+  .sk-wrap{max-width:1400px;margin:0 auto;}
+  .sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:0 60px;}
+  .sk-grp{background:var(--bg);padding:34px;border:1px solid var(--border);}
+  .sk-grp-t{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+  .sk-it{margin-bottom:16px;}
+  .sk-nm{font-family:'DM Mono',monospace;font-size:12px;color:var(--text);margin-bottom:6px;display:flex;justify-content:space-between;}
+  .sk-nm span{color:var(--muted);font-size:10px;}
+  .sk-bar{height:2px;background:var(--border);overflow:hidden;}
+  .sk-fill{height:100%;background:linear-gradient(to right,var(--accent2),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(0.16,1,0.3,1);}
+
+  /* CERTS */
+  #certs{border-top:1px solid var(--border);}
+  .certs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+  .cert{background:var(--surface);border:1px solid var(--border);padding:26px;transition:border-color 0.3s;}
+  .cert:hover{border-color:rgba(232,197,71,0.4);}
+  .cert-iss{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+  .cert-nm{font-family:'Crimson Pro',serif;font-size:15px;font-weight:600;line-height:1.4;margin-bottom:8px;}
+  .cert-dt{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.1em;}
+
+  /* PROJECTS */
+  #projects{border-top:1px solid var(--border);}
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+  .proj{background:var(--surface);border:1px solid var(--border);padding:42px;position:relative;overflow:hidden;transition:border-color 0.4s;}
+  .proj:hover{border-color:rgba(232,197,71,0.3);}
+  .proj::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,197,71,0.03),transparent);opacity:0;transition:opacity 0.4s;}
+  .proj:hover::after{opacity:1;}
+  .proj-num{font-family:'Playfair Display',serif;font-size:76px;font-weight:900;color:rgba(255,255,255,0.03);position:absolute;top:14px;right:24px;line-height:1;transition:color 0.4s;}
+  .proj:hover .proj-num{color:rgba(232,197,71,0.06);}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+  .tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.09em;text-transform:uppercase;padding:3px 9px;border:1px solid var(--border);color:var(--muted);transition:border-color 0.3s,color 0.3s;}
+  .proj:hover .tag{border-color:rgba(232,197,71,0.3);color:var(--accent);}
+  .proj-t{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:12px;line-height:1.2;}
+  .proj-d{font-size:15px;color:rgba(240,236,228,0.6);line-height:1.75;margin-bottom:22px;}
+  .metrics{display:flex;gap:24px;margin-bottom:22px;padding:14px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .met{text-align:center;}
+  .met-v{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--accent);display:block;}
+  .met-k{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase;}
+  .tools{display:flex;gap:6px;flex-wrap:wrap;}
+  .tool{font-family:'DM Mono',monospace;font-size:10px;padding:4px 10px;background:var(--surface2);color:var(--accent2);border:1px solid rgba(79,195,161,0.2);}
+
+  .proj.featured{grid-column:1/-1;background:linear-gradient(135deg,#111 55%,#141200);border-color:rgba(232,197,71,0.18);}
+  .feat-in{display:grid;grid-template-columns:1fr 1fr;gap:44px;}
+  .kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:2px;}
+  .kpi{background:var(--surface2);border:1px solid rgba(232,197,71,0.1);padding:16px 18px;}
+  .kpi-l{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:5px;}
+  .kpi-v{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;}
+  .kpi-s{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);margin-top:2px;}
+  .dash-wrap{background:var(--surface2);border:1px solid rgba(232,197,71,0.1);padding:16px 18px;margin-top:2px;}
+  .dash-sub{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase;margin-bottom:10px;}
+  .dtags{display:flex;flex-wrap:wrap;gap:7px;}
+  .dtag{font-family:'DM Mono',monospace;font-size:9px;padding:4px 9px;border:1px solid rgba(232,197,71,0.22);color:var(--accent);}
+
+  /* CONTACT */
+  #contact{border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center;padding:140px 60px;max-width:100%;}
+  .c-eye{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.3em;color:var(--accent2);text-transform:uppercase;margin-bottom:22px;}
+  .c-h{font-family:'Playfair Display',serif;font-size:clamp(40px,5vw,76px);font-weight:900;line-height:1;margin-bottom:18px;}
+  .c-h em{font-style:italic;color:var(--accent);}
+  .c-sub{font-size:17px;color:var(--muted);margin-bottom:40px;font-weight:300;}
+  .c-info{display:flex;justify-content:center;gap:44px;flex-wrap:wrap;margin-bottom:40px;}
+  .c-it{display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .c-it-l{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.18em;color:var(--muted);text-transform:uppercase;}
+  .c-it-v{font-size:15px;}
+  .c-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+  .c-btn{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;text-decoration:none;padding:13px 26px;border:1px solid var(--border);color:var(--text);transition:all 0.3s;position:relative;overflow:hidden;}
+  .c-btn::before{content:'';position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;z-index:-1;}
+  .c-btn:hover{color:var(--bg);border-color:var(--accent);}
+  .c-btn:hover::before{transform:scaleX(1);}
+
+  footer{padding:26px 60px;display:flex;justify-content:space-between;align-items:center;}
+  footer p{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.1em;}
+
+  .divider{font-family:'Playfair Display',serif;font-size:clamp(68px,10vw,150px);font-weight:900;color:rgba(255,255,255,0.02);white-space:nowrap;overflow:hidden;letter-spacing:-0.04em;line-height:1;padding:0 60px;user-select:none;}
+
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity 0.8s ease,transform 0.8s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  .d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}
+
+  @media(max-width:1000px){
+    nav{padding:18px 22px;} .sec{padding:72px 22px;} #hero{padding:0 22px 56px;}
+    .about-grid,.feat-in{grid-template-columns:1fr;gap:36px;} .sk-grid{grid-template-columns:1fr;padding:0 22px;}
+    .proj-grid,.certs-grid{grid-template-columns:1fr;} .proj.featured{grid-column:1;}
+    .scroll-hint{right:22px;} .divider{padding:0 22px;} footer{padding:22px;flex-direction:column;gap:10px;text-align:center;}
+    .nav-links{display:none;} #contact{padding:90px 22px;}
+  }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">ET</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="orb1"></div><div class="orb2"></div>
+  <div class="h-label">Data Analyst &amp; BI Specialist — Cairo, Egypt</div>
+  <h1 class="h-name">Ebtehal Tamer<br><span>Elshahhat</span></h1>
+  <div class="h-tag">Power BI · Tableau · Python · SQL · Machine Learning</div>
+  <p class="h-desc">3+ years transforming complex datasets into strategic decisions. BI Specialist, Teaching Assistant for USM's Master's in Business Analytics, and relentless data storyteller.</p>
+  <div class="h-badges">
+    <span class="h-badge">Google Certified</span>
+    <span class="h-badge">IBM Certified</span>
+    <span class="h-badge">DataCamp Certified</span>
+    <span class="h-badge">CFI · BIDA</span>
+    <span class="h-badge">MSc Business Analytics — GPA 3.81</span>
+  </div>
+  <div class="scroll-hint"><div class="sline"></div>Scroll to explore</div>
+</section>
+
+<div class="divider">Analytics</div>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="sec-lbl">Who I Am</div>
+  <h2 class="sec-h reveal">Turning data into<br><em style="font-style:italic;color:var(--accent)">clarity &amp; action.</em></h2>
+  <div class="about-grid">
+    <div class="about-text reveal d1">
+      <p>I'm <strong>Ebtehal Tamer Elshahhat</strong>, a Data Analyst and Business Intelligence Specialist with 3+ years of experience across manufacturing, higher education, fintech, and retail industries.</p>
+      <p>Currently serving as a <strong>Teaching Assistant</strong> for Universiti Sains Malaysia's Master's in Business Analytics program (via Digilians), while completing my own Master's with a <strong>3.81/4.0 GPA</strong>.</p>
+      <p>My work spans the full analytics pipeline — from raw data extraction and cleaning using SQL, Power Query and Python, to building interactive dashboards in Power BI and Tableau that communicate findings to stakeholders at every level.</p>
+      <p>Certified by <strong>Google, IBM, DataCamp, and CFI</strong>, I bring both academic rigor and real-world delivery to every project.</p>
+    </div>
+    <div class="reveal d2">
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-n">3+</div><div class="stat-l">Years Experience</div></div>
+        <div class="stat"><div class="stat-n">10+</div><div class="stat-l">Projects Delivered</div></div>
+        <div class="stat"><div class="stat-n">3.81</div><div class="stat-l">Master's GPA / 4.0</div></div>
+        <div class="stat"><div class="stat-n">8</div><div class="stat-l">Certifications</div></div>
+        <div class="stat" style="grid-column:1/-1;">
+          <div class="stat-n" style="font-size:28px;">5 Industries</div>
+          <div class="stat-l" style="margin-top:6px;">Manufacturing · Higher Education · Fintech · Retail · E-Commerce</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="sec">
+  <div class="sec-lbl">Career Journey</div>
+  <h2 class="sec-h reveal">Professional<br><em style="font-style:italic;color:var(--accent)">Experience</em></h2>
+  <div class="timeline">
+    <div class="exp reveal d1">
+      <div class="exp-hd"><div class="exp-role">Data Analyst &amp; Teaching Assistant</div><div class="exp-period">Sep 2025 – Present</div></div>
+      <div class="exp-co">Digilians — USM (Universiti Sains Malaysia)</div>
+      <ul class="exp-ul">
+        <li>Teaching Assistant for USM Management School's Master's in Business Analytics program.</li>
+        <li>Facilitate lectures, workshops, and lab sessions covering analytics tools and methodologies.</li>
+        <li>Provide academic mentoring and feedback on data projects and coursework.</li>
+        <li>Bridge industry best practices with academic curriculum to enhance student learning outcomes.</li>
+      </ul>
+    </div>
+    <div class="exp reveal d2">
+      <div class="exp-hd"><div class="exp-role">Data Analyst</div><div class="exp-period">Mar 2025 – Oct 2025</div></div>
+      <div class="exp-co">Goldentex</div>
+      <ul class="exp-ul">
+        <li>Performed data exploration and cleaning using Excel and Power Query to uncover trends.</li>
+        <li>Collaborated with cross-functional teams on financial reporting and production planning alignment.</li>
+        <li>Designed and maintained 5 interactive Power BI dashboards monitoring key performance metrics.</li>
+        <li>Delivered actionable insights supporting strategic, data-driven decision-making across departments.</li>
+      </ul>
+    </div>
+    <div class="exp reveal d3">
+      <div class="exp-hd"><div class="exp-role">Business Intelligence Analyst</div><div class="exp-period">Aug 2024 – Mar 2025</div></div>
+      <div class="exp-co">Badr University in Cairo (BUC)</div>
+      <ul class="exp-ul">
+        <li>Cleaned and explored data using Excel, Power Query, MySQL, and MS SQL Server.</li>
+        <li>Monitored finances, student performance, and HR metrics across university departments.</li>
+        <li>Created real-time Power BI and Tableau dashboards for university leadership and decision-makers.</li>
+        <li>Delivered insights supporting institutional strategic planning and resource allocation.</li>
+      </ul>
+    </div>
+    <div class="exp reveal d4">
+      <div class="exp-hd"><div class="exp-role">Data Analyst</div><div class="exp-period">Feb 2023 – Mar 2024</div></div>
+      <div class="exp-co">DEBI</div>
+      <ul class="exp-ul">
+        <li>Developed interactive dashboards in Power BI, Tableau, and IBM Cognos for multiple business units.</li>
+        <li>Led data integration and validation processes ensuring high-quality, reliable reports.</li>
+        <li>Applied Python and machine learning for preprocessing, analysis, and predictive modeling.</li>
+        <li>Delivered analytical insights contributing to measurable improvements in organizational performance.</li>
+      </ul>
+    </div>
+    <div class="exp reveal d1">
+      <div class="exp-hd"><div class="exp-role">Data Analyst Intern</div><div class="exp-period">Sep 2023 – Oct 2023</div></div>
+      <div class="exp-co">MeriSKILL (Remote)</div>
+      <ul class="exp-ul">
+        <li>Analyzed sales data to identify trends, top products, and revenue insights.</li>
+        <li>Built predictive models to forecast sales and customer behavior using Python and SQL.</li>
+        <li>Created Tableau visualizations and presented strategic insights to management.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--surface);max-width:100%;padding:120px 0;">
+  <div class="sk-wrap">
+    <div class="sec-lbl" style="padding:0 60px;">Technical Arsenal</div>
+    <h2 class="sec-h reveal" style="padding:0 60px;">Tools &amp; Expertise</h2>
+    <div class="sk-grid">
+      <div class="sk-grp reveal d1">
+        <div class="sk-grp-t">Visualization &amp; BI</div>
+        <div class="sk-it"><div class="sk-nm">Power BI <span>Advanced</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.95"></div></div></div>
+        <div class="sk-it"><div class="sk-nm">Tableau <span>Advanced</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.88"></div></div></div>
+        <div class="sk-it"><div class="sk-nm">IBM Cognos <span>Proficient</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.74"></div></div></div>
+        <div class="sk-it"><div class="sk-nm">DAX &amp; Power Query <span>Advanced</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.91"></div></div></div>
+        <div class="sk-it"><div class="sk-nm">Excel Advanced <span>Expert</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.97"></div></div></div>
+      </div>
+      <div class="sk-grp reveal d2">
+        <div class="sk-grp-t">Programming &amp; Data</div>
+        <div class="sk-it"><div class="sk-nm">Python (Pandas, NumPy, Matplotlib) <span>Proficient</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.80"></div></div></div>
+        <div class="sk-it"><div class="sk-nm">SQL <span>Advanced</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.87"></div></div></div>
+        <div class="sk-it"><div class="sk-nm">MySQL / MS SQL Server <span>Proficient</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.80"></div></div></div>
+        <div class="sk-it"><div class="sk-nm">Machine Learning <span>Intermediate</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.72"></div></div></div>
+        <div class="sk-it"><div class="sk-nm">Statistical Analysis <span>Advanced</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.83"></div></div></div>
+      </div>
+      <div class="sk-grp reveal d3">
+        <div class="sk-grp-t">Analytics &amp; Strategy</div>
+        <div class="sk-it"><div class="sk-nm">Data Cleaning &amp; ETL <span>Expert</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.96"></div></div></div>
+        <div class="sk-it"><div class="sk-nm">Predictive Modeling <span>Proficient</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.78"></div></div></div>
+        <div class="sk-it"><div class="sk-nm">Sales Forecasting <span>Advanced</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.88"></div></div></div>
+        <div class="sk-it"><div class="sk-nm">Financial Analysis <span>Advanced</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.85"></div></div></div>
+        <div class="sk-it"><div class="sk-nm">Storytelling with Data <span>Expert</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.96"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs" class="sec">
+  <div class="sec-lbl">Credentials</div>
+  <h2 class="sec-h reveal">Certifications &amp;<br><em style="font-style:italic;color:var(--accent)">Education</em></h2>
+  <div class="certs-grid">
+    <div class="cert reveal d1"><div class="cert-iss">CFI</div><div class="cert-nm">Business Intelligence &amp; Data Analyst (BIDA)</div><div class="cert-dt">Feb 2026</div></div>
+    <div class="cert reveal d2"><div class="cert-iss">DataCamp</div><div class="cert-nm">Data Analyst Associate</div><div class="cert-dt">Jun 2025</div></div>
+    <div class="cert reveal d3"><div class="cert-iss">Google</div><div class="cert-nm">Data Analytics Professional Certificate</div><div class="cert-dt">May 2024</div></div>
+    <div class="cert reveal d4"><div class="cert-iss">DataCamp</div><div class="cert-nm">Data Analyst by Power BI</div><div class="cert-dt">May 2024</div></div>
+    <div class="cert reveal d1"><div class="cert-iss">DataCamp</div><div class="cert-nm">Data Analyst Track</div><div class="cert-dt">May 2024</div></div>
+    <div class="cert reveal d2"><div class="cert-iss">IBM</div><div class="cert-nm">Predictive Analytics Modeler</div><div class="cert-dt">Oct 2023</div></div>
+    <div class="cert reveal d3"><div class="cert-iss">IBM</div><div class="cert-nm">Business Intelligence Analyst</div><div class="cert-dt">Oct 2023</div></div>
+    <div class="cert reveal d4"><div class="cert-iss">DataCamp</div><div class="cert-nm">Data Literacy</div><div class="cert-dt">Nov 2024</div></div>
+    <div class="cert reveal d1" style="grid-column:span 2;background:linear-gradient(135deg,var(--surface),#141200);border-color:rgba(232,197,71,0.15);">
+      <div class="cert-iss" style="color:var(--accent2);font-size:10px;">Universiti Sains Malaysia (USM)</div>
+      <div class="cert-nm" style="font-size:17px;">Professional Master's Degree — Business Analytics</div>
+      <div style="display:flex;gap:14px;margin-top:8px;flex-wrap:wrap;">
+        <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);">GPA: 3.81 / 4.0</span>
+        <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">Mar 2023 – Present</span>
+        <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);">Grade: Excellent</span>
+      </div>
+    </div>
+    <div class="cert reveal d2" style="grid-column:span 2;">
+      <div class="cert-iss">Zagazig University</div>
+      <div class="cert-nm" style="font-size:16px;">Bachelor of Commerce (English Section) — Business Administration</div>
+      <div style="display:flex;gap:14px;margin-top:8px;flex-wrap:wrap;">
+        <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);">Sep 2016 – Aug 2020</span>
+        <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);">Grade: Very Good</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">Projects</div>
+
+<!-- PROJECTS -->
+<section id="projects" class="sec">
+  <div class="sec-lbl">Featured Work</div>
+  <h2 class="sec-h reveal">Key Projects &amp;<br><em style="font-style:italic;color:var(--accent)">Case Studies</em></h2>
+  <div class="proj-grid">
+
+    <!-- 01 GOLDENTEX -->
+    <div class="proj featured reveal">
+      <div class="proj-num" style="font-size:106px;color:rgba(232,197,71,0.04);">01</div>
+      <div class="feat-in">
+        <div>
+          <div class="tags"><span class="tag">Manufacturing</span><span class="tag">Operations</span><span class="tag">Finance</span><span class="tag">Supply Chain</span></div>
+          <h3 class="proj-t" style="font-size:30px;">GoldenTex — Enterprise BI Suite</h3>
+          <p class="proj-d">End-to-end Power BI ecosystem for GoldenTex (est. 1982), an Egyptian textile manufacturer. Built 5 interconnected dashboards covering financial statements, clearance delay root-cause, daily production tracking, and efficiency ratio benchmarking across FY 2022–2024.</p>
+          <div class="metrics">
+            <div class="met"><span class="met-v">5</span><span class="met-k">Dashboards</span></div>
+            <div class="met"><span class="met-v">2.18B</span><span class="met-k">Total Assets EGP</span></div>
+            <div class="met"><span class="met-v">26</span><span class="met-k">Suppliers</span></div>
+            <div class="met"><span class="met-v">5</span><span class="met-k">Production Lines</span></div>
+          </div>
+          <div class="tools"><span class="tool">Power BI</span><span class="tool">DAX</span><span class="tool">Power Query</span><span class="tool">Financial Analysis</span><span class="tool">Supply Chain KPIs</span></div>
+        </div>
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="kpi-l">Clearance Delay Rate</div><div class="kpi-v">36.59%</div><div class="kpi-s">High Risk — flagged</div></div>
+            <div class="kpi"><div class="kpi-l">Finance Root Cause</div><div class="kpi-v">71.4%</div><div class="kpi-s">of all delays</div></div>
+            <div class="kpi"><div class="kpi-l">Dyeing Efficiency</div><div class="kpi-v">79.14%</div><div class="kpi-s">vs 69,350 KG planned</div></div>
+            <div class="kpi"><div class="kpi-l">Asset Turnover FY24</div><div class="kpi-v">0.33</div><div class="kpi-s">down from 0.51 (2022)</div></div>
+          </div>
+          <div class="dash-wrap">
+            <div class="dash-sub">5 Dashboards Delivered</div>
+            <div class="dtags">
+              <span class="dtag">Clearance Delays</span><span class="dtag">Actual vs Clearance Time</span>
+              <span class="dtag">Efficiency Ratios</span><span class="dtag">Financial Statements</span>
+              <span class="dtag">Daily Production Follow-Up</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 BUC -->
+    <div class="proj featured reveal" style="background:linear-gradient(135deg,#0d1520 55%,#0a1a2a);border-color:rgba(79,195,161,0.2);">
+      <div class="proj-num" style="font-size:106px;color:rgba(79,195,161,0.04);">02</div>
+      <div class="feat-in">
+        <div>
+          <div class="tags"><span class="tag">Higher Education</span><span class="tag">Student Analytics</span><span class="tag">HR</span><span class="tag">Finance</span><span class="tag">LMS</span></div>
+          <h3 class="proj-t" style="font-size:30px;">Badr University (BUC) — Student Analytics Suite</h3>
+          <p class="proj-d">Comprehensive Power BI system for Badr University covering the full student lifecycle. Built 5 dashboards tracking student demographics, academic grades, LMS engagement, payment info, and course grading progress across 18 schools, 24 nationalities, and 20,754 students.</p>
+          <div class="metrics">
+            <div class="met"><span class="met-v">5</span><span class="met-k">Dashboards</span></div>
+            <div class="met"><span class="met-v">20,754</span><span class="met-k">Students</span></div>
+            <div class="met"><span class="met-v">18</span><span class="met-k">Schools</span></div>
+            <div class="met"><span class="met-v">1,414</span><span class="met-k">Courses</span></div>
+          </div>
+          <div class="tools"><span class="tool">Power BI</span><span class="tool">DAX</span><span class="tool">MySQL</span><span class="tool">MS SQL Server</span><span class="tool">LMS Analytics</span></div>
+        </div>
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi" style="border-color:rgba(79,195,161,0.15);"><div class="kpi-l" style="color:var(--accent2);">Graded Courses</div><div class="kpi-v">720</div><div class="kpi-s">of 1,414 total</div></div>
+            <div class="kpi" style="border-color:rgba(79,195,161,0.15);"><div class="kpi-l" style="color:var(--accent2);">Students at 0%</div><div class="kpi-v">149</div><div class="kpi-s">flagged for intervention</div></div>
+            <div class="kpi" style="border-color:rgba(79,195,161,0.15);"><div class="kpi-l" style="color:var(--accent2);">Gender Split</div><div class="kpi-v">11.5K F</div><div class="kpi-s">9.8K Male students</div></div>
+            <div class="kpi" style="border-color:rgba(79,195,161,0.15);"><div class="kpi-l" style="color:var(--accent2);">Nationalities</div><div class="kpi-v">24</div><div class="kpi-s">across all schools</div></div>
+          </div>
+          <div class="dash-wrap" style="border-color:rgba(79,195,161,0.15);">
+            <div class="dash-sub">5 Dashboards Delivered</div>
+            <div class="dtags">
+              <span class="dtag" style="border-color:rgba(79,195,161,0.3);color:var(--accent2);">Student Overview</span>
+              <span class="dtag" style="border-color:rgba(79,195,161,0.3);color:var(--accent2);">Student Information</span>
+              <span class="dtag" style="border-color:rgba(79,195,161,0.3);color:var(--accent2);">Student Info. Focus</span>
+              <span class="dtag" style="border-color:rgba(79,195,161,0.3);color:var(--accent2);">Student Grades</span>
+              <span class="dtag" style="border-color:rgba(79,195,161,0.3);color:var(--accent2);">Student Progress LMS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 ARIB -->
+    <div class="proj reveal d1">
+      <div class="proj-num">03</div>
+      <div class="tags"><span class="tag">Fintech</span><span class="tag">Credit Risk</span><span class="tag">ML</span></div>
+      <h3 class="proj-t">Customer Credit Risk Analysis — ARIB</h3>
+      <p class="proj-d">Predictive ML model for ARIB Digital Financial Brokerage using LightGBM with hyperparameter tuning (grid search). Achieved 97% accuracy and 0.98 precision/recall, reducing default rates by 30% and increasing loan approvals by 20%.</p>
+      <div class="metrics">
+        <div class="met"><span class="met-v">97%</span><span class="met-k">Accuracy</span></div>
+        <div class="met"><span class="met-v">−30%</span><span class="met-k">Default Rate</span></div>
+        <div class="met"><span class="met-v">+20%</span><span class="met-k">Loan Approvals</span></div>
+      </div>
+      <div class="tools"><span class="tool">Python</span><span class="tool">LightGBM</span><span class="tool">Scikit-learn</span><span class="tool">EDA</span></div>
+    </div>
+
+    <!-- 04 LOAN DEFAULT -->
+    <div class="proj reveal d2" style="background:linear-gradient(135deg,#110a0a 80%,#1a0d0d);border-color:rgba(232,100,80,0.15);">
+      <div class="proj-num" style="color:rgba(232,100,80,0.04);">04</div>
+      <div class="tags"><span class="tag">Fraud Detection</span><span class="tag">ML Pipeline</span><span class="tag">Python</span></div>
+      <h3 class="proj-t">Loan Default &amp; Fraud Detection — ML Pipeline</h3>
+      <p class="proj-d">End-to-end ML pipeline integrating 8 data sources with advanced feature engineering, BorderlineSMOTE balancing, and a 4-model comparative study (SVM, XGBoost, Random Forest, Logistic Regression) — all with GridSearchCV tuning and ROC/AUC evaluation.</p>
+      <div class="metrics">
+        <div class="met"><span class="met-v">4</span><span class="met-k">ML Models</span></div>
+        <div class="met"><span class="met-v">8</span><span class="met-k">Data Sources</span></div>
+        <div class="met"><span class="met-v">SMOTE</span><span class="met-k">Balancing</span></div>
+      </div>
+      <div class="tools"><span class="tool">Python</span><span class="tool">XGBoost</span><span class="tool">SVM</span><span class="tool">Random Forest</span><span class="tool">GridSearchCV</span></div>
+    </div>
+
+    <!-- 05 CARREFOUR -->
+    <div class="proj reveal d3">
+      <div class="proj-num">05</div>
+      <div class="tags"><span class="tag">E-Commerce</span><span class="tag">Forecasting</span><span class="tag">10-Year</span></div>
+      <h3 class="proj-t">Carrefour Egypt — 10-Year Sales Forecast</h3>
+      <p class="proj-d">Forecasting project spanning 200K+ records. Modeled future sales, profit, and quantity for 5 and 10 years with city-level breakdowns (Cairo, Giza, Obour, Alexandria) and comprehensive SWOT analysis.</p>
+      <div class="metrics">
+        <div class="met"><span class="met-v">£14.3B</span><span class="met-k">Value Sold</span></div>
+        <div class="met"><span class="met-v">1M+</span><span class="met-k">Orders</span></div>
+        <div class="met"><span class="met-v">18</span><span class="met-k">Subcategories</span></div>
+      </div>
+      <div class="tools"><span class="tool">Power BI</span><span class="tool">Time-Series</span><span class="tool">SWOT</span></div>
+    </div>
+
+    <!-- 06 HYPERTONE -->
+    <div class="proj reveal d4">
+      <div class="proj-num">06</div>
+      <div class="tags"><span class="tag">Retail</span><span class="tag">Egypt</span><span class="tag">Multi-Branch</span></div>
+      <h3 class="proj-t">HyperOne Retail Performance Dashboard</h3>
+      <p class="proj-d">Branch-level retail analytics for HyperOne across 4 Egyptian locations (Sheikh Zayed, 10th of Ramadan, New Sphinx, Badr City). Tracked net profit, customer transactions, top items, and discount-profit correlation.</p>
+      <div class="metrics">
+        <div class="met"><span class="met-v">281M</span><span class="met-k">Net Profit EGP</span></div>
+        <div class="met"><span class="met-v">89K+</span><span class="met-k">Customers</span></div>
+        <div class="met"><span class="met-v">4</span><span class="met-k">Branches</span></div>
+      </div>
+      <div class="tools"><span class="tool">Power BI</span><span class="tool">DAX</span><span class="tool">Retail KPIs</span></div>
+    </div>
+
+    <!-- 07 ADIDAS -->
+    <div class="proj reveal d1">
+      <div class="proj-num">07</div>
+      <div class="tags"><span class="tag">Sportswear</span><span class="tag">Sales Analytics</span><span class="tag">Forecasting</span></div>
+      <h3 class="proj-t">Adidas US Sales Analysis</h3>
+      <p class="proj-d">Comprehensive sales study covering 2020–2022 across 1,846 products in 21 categories. Analyzed gender distribution, seasonal trends, and state-level performance with a 3-year forecast using Python and Power BI.</p>
+      <div class="metrics">
+        <div class="met"><span class="met-v">1,846</span><span class="met-k">Products</span></div>
+        <div class="met"><span class="met-v">$900M+</span><span class="met-k">Sales Tracked</span></div>
+        <div class="met"><span class="met-v">37</span><span class="met-k">States</span></div>
+      </div>
+      <div class="tools"><span class="tool">Power BI</span><span class="tool">Python</span><span class="tool">Forecasting</span></div>
+    </div>
+
+    <!-- 08 AIRLINE -->
+    <div class="proj reveal d2">
+      <div class="proj-num">08</div>
+      <div class="tags"><span class="tag">Aviation</span><span class="tag">Operations</span><span class="tag">Tableau</span></div>
+      <h3 class="proj-t">Airline Performance Dashboard</h3>
+      <p class="proj-d">Dynamic Tableau dashboard transforming complex airline operational data into actionable insights. Improved reporting efficiency and accelerated operational response time for airline management across multiple regions.</p>
+      <div class="metrics">
+        <div class="met"><span class="met-v">Live</span><span class="met-k">Tableau Public</span></div>
+        <div class="met"><span class="met-v">3</span><span class="met-k">Regions</span></div>
+        <div class="met"><span class="met-v">↑</span><span class="met-k">Ops Efficiency</span></div>
+      </div>
+      <div class="tools"><span class="tool">Tableau</span><span class="tool">Ops Analytics</span><span class="tool">KPIs</span></div>
+    </div>
+
+    <!-- 09 MAXAB -->
+    <div class="proj reveal d3">
+      <div class="proj-num">09</div>
+      <div class="tags"><span class="tag">Fintech</span><span class="tag">Operations</span><span class="tag">MENA</span></div>
+      <h3 class="proj-t">MaxAB Operations &amp; Productivity Analytics</h3>
+      <p class="proj-d">Operational intelligence dashboard for MaxAB, a MENA B2B e-commerce platform. Analyzed agent productivity across 68 zones, recharging cost trends by method, and monthly collection success rates.</p>
+      <div class="metrics">
+        <div class="met"><span class="met-v">6,713</span><span class="met-k">Retailers</span></div>
+        <div class="met"><span class="met-v">68</span><span class="met-k">Zones</span></div>
+        <div class="met"><span class="met-v">32.6%</span><span class="met-k">Success Rate</span></div>
+      </div>
+      <div class="tools"><span class="tool">Power BI</span><span class="tool">Ops Analytics</span><span class="tool">KPIs</span></div>
+    </div>
+
+    <!-- 10 ELECTRONICS -->
+    <div class="proj reveal d4">
+      <div class="proj-num">10</div>
+      <div class="tags"><span class="tag">Electronics</span><span class="tag">Consumer</span><span class="tag">Seasonal</span></div>
+      <h3 class="proj-t">Electronics Sales Data Analysis</h3>
+      <p class="proj-d">Annual consumer electronics sales analysis across 9 US cities — 19 products, 209K units. Identified peak sales windows, top products (MacBook Pro, iPhone), and hour-of-day revenue patterns for strategic pricing.</p>
+      <div class="metrics">
+        <div class="met"><span class="met-v">$34M</span><span class="met-k">Total Sales</span></div>
+        <div class="met"><span class="met-v">209K</span><span class="met-k">Units Ordered</span></div>
+        <div class="met"><span class="met-v">9</span><span class="met-k">Cities</span></div>
+      </div>
+      <div class="tools"><span class="tool">Power BI</span><span class="tool">Tableau</span><span class="tool">Time Analysis</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="max-width:100%;">
+  <div class="c-eye">Let's Connect</div>
+  <h2 class="c-h reveal">Ready to turn your<br><em>data into decisions?</em></h2>
+  <p class="c-sub reveal d1">Open to new opportunities, collaborations, and interesting analytical challenges.</p>
+  <div class="c-info reveal d2">
+    <div class="c-it"><span class="c-it-l">Email</span><span class="c-it-v">ebtehaltem@gmail.com</span></div>
+    <div class="c-it"><span class="c-it-l">Phone</span><span class="c-it-v">(+20) 102 880 0600</span></div>
+    <div class="c-it"><span class="c-it-l">Location</span><span class="c-it-v">Cairo, Egypt</span></div>
+    <div class="c-it"><span class="c-it-l">Languages</span><span class="c-it-v">Arabic (Native) · English (Professional)</span></div>
+  </div>
+  <div class="c-btns reveal d3">
+    <a href="mailto:ebtehaltem@gmail.com" class="c-btn">✉ Email Me</a>
+    <a href="https://linkedin.com/in/ebtehal-tamer-elshahhat-6a4766140" target="_blank" class="c-btn">in LinkedIn</a>
+    <a href="https://public.tableau.com/app/profile/ebtehal.tamer" target="_blank" class="c-btn">⬡ Tableau Public</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 — Ebtehal Tamer Elshahhat</p>
+  <p>Data Analyst · BI Specialist · Cairo, Egypt</p>
+</footer>
+
+<script>
+  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.transform=`translate(${mx-4}px,${my-4}px)`;});
+  (function loop(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.transform=`translate(${rx-16}px,${ry-16}px)`;requestAnimationFrame(loop);})();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ring.style.width='48px';ring.style.height='48px';ring.style.borderColor='rgba(232,197,71,0.8)';});
+    el.addEventListener('mouseleave',()=>{ring.style.width='32px';ring.style.height='32px';ring.style.borderColor='rgba(232,197,71,0.4)';});
+  });
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+  const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}}),{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  const skObs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.querySelectorAll('.sk-fill').forEach(f=>f.style.transform=`scaleX(${f.getAttribute('data-w')||1})`);skObs.unobserve(x.target);}}),{threshold:0.2});
+  document.querySelectorAll('.sk-grp').forEach(g=>skObs.observe(g));
+</script>
+</body>
+</html>
