@@ -25,3 +25,8 @@
   .report .shell .rail .sales-mark{width:40px;height:40px}
   .shell .rail nav a{flex:none}
 }
+
+.power-links{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:12px 0;border-block:1px solid var(--stroke,#d8dee5);font-size:15px}
+.power-links a{color:var(--primary,#154699);font-weight:600;text-underline-offset:4px}
+.power-links a:hover{text-decoration-thickness:2px}
+.power-links span{font-size:14px;color:var(--muted,#59636d)}

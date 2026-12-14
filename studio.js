@@ -97,7 +97,7 @@ function gallery() {
         <span id="numberShown" aria-live="polite"></span>
       </div>
       <div class="gallerygrid">${portfolioItems.map(galleryCard).join('')}</div>
-      <footer>These independent case studies use simulated data. Each project describes my original analysis.</footer>
+      <footer>These case studies use simulated data. <a href="https://github.com/Ebtehal-Tamer98/ebtehal-tamer.github.io/tree/main/PowerBI">Browse Power BI files on GitHub</a></footer>
     </main>`;
   function filterGallery(name) {
     selectedGroup=name;
@@ -138,7 +138,7 @@ function reportShell(report) {
       <div id="charts"></div>
       <section class="story"><div><h2>${escapeHtml(report.question)}</h2><p>${escapeHtml(report.story)}</p></div>
       <div><h2>Reading this selection</h2><p id="finding" aria-live="polite"></p></div></section>
-      <details id="details"><summary>View figures and download CSV</summary><div id="figures"></div></details>
+      <details id="details"><summary>View figures and download Power BI or CSV files</summary><div class="power-links"><a href="PowerBI/Reports/${report.id}.pbix" download>Power BI report (.pbix)</a><a href="PowerBI/Projects/${report.id}.zip" download>Editable project (.zip)</a><span>Both files include the full simulated dataset.</span></div><div id="figures"></div></details>
       <footer>All figures and downloads use simulated data created for this portfolio.</footer>
     </main>
   </div>`;
