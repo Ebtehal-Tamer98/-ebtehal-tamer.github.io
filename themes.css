@@ -1,0 +1,112 @@
+/* Each project shares its logo and color tokens across the gallery and report. */
+.projectcard,.report {
+  --tint:color-mix(in srgb,var(--series) 7%,#fff);
+  --rule:color-mix(in srgb,var(--primary) 15%,#f0f2f4);
+  --soft:color-mix(in srgb,var(--primary) 5%,#fff);
+  --ink:color-mix(in srgb,var(--rail) 66%,#20242e);
+  --muted:color-mix(in srgb,var(--rail) 19%,#626b77);
+  --stroke:var(--rule);
+  --bg:color-mix(in srgb,var(--series) 2.8%,#fafbfc);
+  --action:color-mix(in srgb,var(--primary) 87%,#161827);
+}
+.projectcard {border-color:var(--rule)}
+.projectcard:hover {border-color:color-mix(in srgb,var(--primary) 58%,white);box-shadow:0 6px 18px #19243814}
+.projectcard h2{color:var(--ink)}
+.projectcard .categoryline{color:var(--muted)}
+.projectcard .categoryline span:first-child{color:var(--primary);font-weight:600}
+.homehead .identity img{flex:none}
+.card-art {position:relative;grid-template-columns:36% minmax(0,1fr);border-color:var(--rule);background:var(--tint)}
+.mini-plot {padding:16px 20px;min-height:112px;background:var(--tint)}
+.mini-rail,.report .brandmark{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--plate);color:white;min-width:0}
+.mini-rail{border-right:1px solid var(--rule)}
+.report .brandmark{width:100%;min-height:82px;height:82px;align-self:flex-start;border-radius:8px;text-decoration:none}
+.report .rail{background:var(--rail);padding-top:23px;scrollbar-color:#ffffff40 transparent}
+.brand-image{display:block;max-width:81%;height:64px;object-fit:contain;flex:none}
+.brand-carrefour{height:145px;max-width:unset;position:absolute;width:145px}
+.report .brand-carrefour{height:130px;width:130px}
+.project-initials{
+  display:inline-block;color:white;white-space:nowrap;
+  font:800 36px/1 "Segoe UI",Arial,sans-serif;letter-spacing:-.055em;
+}
+.project-initials span{color:var(--edge)}
+[data-mark="attrition"] .project-initials{font-size:40px}
+:is([data-mark="attrition"],[data-mark="collections"]) .mini-rail{container-type:inline-size;border-right-color:transparent}
+.mini-rail .project-initials{font-size:min(38px,27cqw)}
+[data-mark="attrition"] .mini-rail .project-initials{font-size:min(42px,35cqw)}
+.report:is([data-mark="attrition"],[data-mark="collections"]) .brandmark{justify-content:flex-start;padding-left:10px;min-height:65px;height:65px}
+.projectcard[data-mark="collections"] h2{text-wrap:balance}
+@media(max-width:760px){
+  .report .shell .rail .brandmark .project-initials{font-size:22px}
+  .report[data-mark="attrition"] .shell .rail .brandmark .project-initials{font-size:25px}
+}
+.brand-golden-tex{width:94%;max-width:94%;height:auto;max-height:83%}
+.brand-adidas,.brand-airline{filter:invert(1);height:62px}
+.brand-buc{width:86%;max-width:86%;height:auto}
+[data-mark="buc"] .mini-rail,[data-mark="airline"] .mini-rail,[data-mark="golden-tex"] .mini-rail,[data-mark="arib"] .mini-rail,[data-mark="sales"] .mini-rail,[data-mark="adidas"] .mini-rail{border-right-color:transparent}
+.report:is([data-mark="golden-tex"],[data-mark="arib"],[data-mark="sales"],[data-mark="buc"],[data-mark="airline"]) .brandmark{justify-content:flex-start;padding-left:10px}
+.report[data-mark="golden-tex"] .brand-image{width:150px;max-height:100%}
+.arib-mark {display:grid;text-align:left;color:#fff;font:750 33px/1 "Segoe UI",Arial,sans-serif;letter-spacing:-.045em}
+.arib-mark span{font-size:12px;font-weight:650;letter-spacing:.23em;color:var(--edge);margin-top:6px}
+.sales-mark{width:64px;height:64px}
+.report{accent-color:var(--primary);background:var(--bg);color:var(--ink)}
+.report .report-name{color:white;margin:17px 11px 21px}
+.report .rail nav a{color:#ffffffe6;font-weight:500}
+.report .rail nav a:hover{color:#fff;background:#ffffff12}
+.report .rail nav a[aria-current]{background:color-mix(in srgb,var(--edge) 17%,var(--rail));color:#fff;box-shadow:inset 3px 0 var(--edge);font-weight:600}
+.report .rail nav a[aria-current] svg{color:color-mix(in srgb,var(--edge) 77%,white)}
+.report .credit{border-top-color:#ffffff38}
+.report .credit span{color:#ffffffc9}
+.report .credit a{color:color-mix(in srgb,var(--edge) 45%,white)}
+.report .top span:first-child,.report .year,.report .kpi small,.report .kpi .sub,.report .panel svg text,.report .story p,.report .scenario p,.report .no-chart,.report #charts .caption,.report thead th{color:var(--muted);fill:var(--muted)}
+.report .top a,.report .pagehead small{color:var(--primary)}
+.report .top a:hover,.report .comparison button,.report .scenario output{color:var(--action)}
+.report .demo,.report #chips button{background:var(--tint);border-color:var(--rule);color:var(--action);white-space:nowrap}
+.report .report-tools{display:flex;gap:12px;align-items:center;justify-content:flex-end}
+.report select,.report #filterToggle,.report .reset,.report #drawer select{border-color:color-mix(in srgb,var(--primary) 19%,#eaebed);color:var(--ink)}
+.report small,.report label,.report .rank,.report .rank b,.report .chartlegend :is(button,span),.report .key-row{font-size:14px}
+.report .rank,.report .chartlegend :is(button,span),.report .key-row{color:var(--ink)}
+.report a:focus-visible,.report button:focus-visible,.report select:focus-visible,.home .projectcard:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.report .rail a:focus-visible{outline-color:var(--edge)}
+.report .panel svg :is(rect,g)[data-pick]:is(:hover,:focus){stroke:var(--rail)}
+.report #chips button:hover,.report #filterToggle:hover,.report .reset:hover,.report select:hover{border-color:var(--primary)}
+.report .kpi:first-child{background:var(--rail);border-color:var(--rail);color:white}
+.report .kpi:first-child :is(small,.sub){color:#ffffffe3}
+.report .kpi:first-child small{display:flex;align-items:center;gap:8px}
+.report .kpi:first-child small::before{content:"";width:4px;height:14px;display:inline-block;background:var(--edge);border-radius:2px}
+.report .panel,.report .kpi{border-color:var(--rule);box-shadow:0 2px 5px #13233006}
+.report .kpi:first-child{border-color:var(--rail)}
+.report .axis{stroke:var(--rule)}
+.report #drawer,.report .scenario .result,.report thead th{background:var(--soft);border-color:var(--rule)}
+.report .table-tools button,.report #filterToggle[aria-expanded=true]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.report .rank:hover,.report .key-row:hover,.report .comparison tbody tr:hover{background:var(--tint)}
+.report .matrix button:hover{box-shadow:0 0 0 2px var(--primary)}
+.report .scenario input{accent-color:var(--primary)}
+.report .scenario p,.report .story p{font-size:16px}
+.report .story>div{border-left-color:var(--series)}
+.report td,.report th,.report details{border-color:var(--rule)}
+.report footer{padding:18px 0 0;color:var(--muted);font-size:13px}
+.report #tooltip{background:var(--rail)}
+@media(max-width:1000px){
+  .report .rail{padding-top:15px}
+  .report .rank,.report .rank b{font-size:13px}
+}
+@media(max-width:760px){
+  .report .rail{padding:8px 12px}
+  .report .brandmark{display:none}
+  .report .rail nav a[aria-current]{box-shadow:inset 0 -3px var(--edge)}
+  .report .top{flex-wrap:wrap;row-gap:9px}
+  .report .report-tools{gap:8px}
+  .report .top span:first-child{display:inline-flex;align-items:center}
+  .report .top{align-items:center}
+  .report .report-name{display:none}
+}
+@media(max-width:600px){
+  .card-art{grid-template-columns:38% minmax(0,1fr)}
+  .mini-plot{min-height:100px;padding:12px 15px}
+  .brand-carrefour{height:125px;width:125px}
+  .home .homehead{gap:9px}
+  .home .identity img{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .projectcard{transition:none}
+}

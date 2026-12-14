@@ -1,0 +1,27 @@
+.report-tools{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+#maskValues{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font:500 14px/1.25 "Segoe UI",Arial,sans-serif;border:0;background:transparent;padding:5px 0;color:var(--primary,var(--blue,#172f46));cursor:pointer}
+#maskValues:hover{text-decoration:underline;text-underline-offset:3px}
+#maskValues svg{width:17px;height:17px;flex:none}
+#maskValues[data-hidden="true"]{font-weight:600}
+.top .demo{display:inline-flex;align-items:center;white-space:nowrap;margin:0}
+@media(max-width:760px){
+  .shell .top{flex-wrap:wrap;column-gap:9px;row-gap:3px}
+  .shell .top .report-tools{display:flex;gap:10px}
+  .top #maskValues{font-size:13px}
+  .top .demo{font-size:12px}
+}
+@media(max-width:540px){
+  .shell .top .report-tools{width:100%;justify-content:space-between}
+}
+@media(max-width:760px){
+  .shell .rail {display:flex;flex-direction:row;align-items:center;gap:10px;padding:8px 10px}
+  .shell .rail nav{position:relative;width:auto;min-width:0;flex:1;align-items:stretch;scrollbar-width:thin}
+  .report .shell .rail .brandmark,.adidas-report .shell .wordmark{display:flex;flex:0 0 70px;align-items:center;justify-content:center;height:43px;min-height:43px;align-self:center;padding:0;border-radius:5px}
+  .adidas-report .shell .wordmark{flex-basis:50px}
+  .report .shell .rail .brandmark>img,.adidas-report .shell .wordmark img{height:34px;max-width:90%;width:90%;object-position:center}
+  .report .shell .rail .brandmark>img.brand-carrefour{max-width:none;height:70px;width:70px}
+  .report .shell .rail .brandmark>.arib-mark{font-size:21px}
+  .report .shell .rail .arib-mark span{margin-top:3px;font-size:9px}
+  .report .shell .rail .sales-mark{width:40px;height:40px}
+  .shell .rail nav a{flex:none}
+}

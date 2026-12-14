@@ -1,0 +1,91 @@
+/* Performance collection · black, white and cobalt. */
+.adidas-report {
+  --ink:#0b1017;
+  --muted:#4e5c6d;
+  --stroke:#d8dfe8;
+  --bg:#f5f7fa;
+  --blue:#0054ed;
+  --black:#08090b;
+  --tint:#edf3ff;
+  --tint-border:#c9daf7;
+  accent-color:var(--blue);
+}
+.adidas-report .rail{
+  background:var(--black);
+  min-height:0;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#424950 transparent;
+}
+.adidas-report .wordmark{align-self:start}
+.adidas-report .wordmark img{width:89px;height:58px;object-position:left center}
+.adidas-report .report-name{color:#f5f7fa}
+.adidas-report .rail nav{margin-bottom:20px}
+.adidas-report .rail nav a{color:#e0e5eb}
+.adidas-report .rail nav a:hover{color:white;background:#1a1f26}
+.adidas-report .rail nav a[aria-current]{color:white;background:#18243b;box-shadow:inset 3px 0 #4789ff}
+.adidas-report .rail nav a[aria-current] svg{color:#8bb3ff}
+.adidas-report .credit{border-top-color:#393d42}
+.adidas-report .credit a{color:white}
+.adidas-report .credit span{color:#bac3d0}
+.adidas-report .top span:first-child{display:inline-block;color:var(--muted)}
+.adidas-report .top a{font:inherit;color:#233750;text-decoration:none}
+.adidas-report .top a:hover{text-decoration:underline}
+.adidas-report .top i{color:#91a0b0}
+.adidas-report .demo{background:var(--tint);color:#0a46ac;border-color:var(--tint-border);white-space:nowrap}
+.adidas-report :is(.year,.pagehead small,.story p,.caption,.mapcap,.kpi small,.kpi .sub,.periodlabel){
+  color:var(--muted)
+}
+.adidas-report .toolbar{flex-shrink:0}
+.adidas-report :is(select,#filterToggle,.reset){border-color:#c5ceda}
+.adidas-report :is(.toolbar select,#drawer select){border-color:#c5ceda}
+.adidas-report :is(select,#filterToggle,.reset):hover{border-color:var(--blue)}
+.adidas-report #filterToggle[aria-expanded=true],.adidas-report #export{background:var(--black);color:white}
+.adidas-report #drawer{background:#ebeff4;border-color:var(--stroke)}
+.adidas-report #chips:not(:empty){margin-top:10px}
+.adidas-report #chips button{background:var(--tint);border-color:var(--tint-border);color:#133c7d}
+.adidas-report .kpi,.adidas-report .panel{box-shadow:0 2px 5px #101e3010}
+.adidas-report .kpi b,.adidas-report td{font-variant-numeric:tabular-nums}
+.adidas-report .kpi:first-child{background:var(--black);border-color:var(--black);color:white}
+.adidas-report .kpi:first-child :is(small,.sub){color:#dbe2eb}
+.adidas-report .panel svg text{fill:#36475d}
+.adidas-report .panelhead a{color:#064dc7}
+.adidas-report .axis{stroke:var(--stroke)}
+.adidas-report .landing .markpanel{
+  background:linear-gradient(110deg,#000 0%,#0a1528ed 37%,#1027495c 100%),url(assets/season.webp) 70% 57%/cover;
+  border-color:#111722;
+}
+.adidas-report .markpanel p{color:#f1f5ff}
+.adidas-report .markpanel a,.adidas-report .credit a{text-underline-offset:3px}
+.adidas-report .photo-panel,.adidas-report .seasimg{filter:grayscale(1)}
+.adidas-report :is(.barbutton,.legendbtn,.funnel button):hover {background:#f0f5fd}
+.adidas-report .funnel i{background:#0054ed}
+.adidas-report .funnel button:nth-child(2) i{background:#1b3151}
+.adidas-report .funnel button:nth-child(3) i{background:#425e87}
+.adidas-report .funnel button:nth-child(4) i{background:#829fc4}
+.adidas-report .hit:is(:hover,:focus){stroke:#0a2d6d;stroke-width:1.5;filter:brightness(.86)}
+.adidas-report .hit text{stroke:none}
+.adidas-report .dcenter .hit{pointer-events:visibleStroke}
+.adidas-report .dcenter .hit:is(:hover,:focus){stroke-width:22}
+.adidas-report .forecastcontrol{flex-wrap:wrap}
+.adidas-report .forecastcontrol input{accent-color:var(--blue);max-width:100%}
+.adidas-report .forecastnote{background:var(--tint);color:#132f5f}
+.adidas-report .story>div{border-color:#90b4ed}
+.adidas-report :is(details,th,td){border-color:var(--stroke)}
+.adidas-report #export{margin-top:12px}
+.adidas-report footer{font-size:13px;color:var(--muted);padding:17px 0}
+.adidas-report :is(a,button,select,summary,input):focus-visible{outline:3px solid #397ef3;outline-offset:2px}
+.adidas-report .rail a:focus-visible{outline-color:#a9c9ff}
+@media(max-width:760px){
+ .adidas-report .rail{position:sticky;top:0;z-index:3}
+ .adidas-report .rail nav{margin-bottom:0}
+ .adidas-report .rail nav a[aria-current]{box-shadow:inset 0 -3px #4789ff}
+ .adidas-report .top{gap:6px}
+ .adidas-report .top span:first-child,.adidas-report .top a{font-size:12px}
+ .adidas-report .demo{margin:0;font-size:11px}
+ .adidas-report .pagehead{flex-wrap:wrap}
+ .adidas-report .kpi b{font-size:clamp(18px,5.6vw,26px)}
+ .adidas-report .kpi{min-width:0}
+ .adidas-report #filters label{flex:1;min-width:110px}
+ .adidas-report #filters select{min-width:0;width:100%}
+}
