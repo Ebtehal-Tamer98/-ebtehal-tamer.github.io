@@ -2,8 +2,9 @@
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'sha256-5x0jtS4zy2XTu4gJG2TfMRAcpqIV6MW4mRCquc8wuxs='; script-src 'sha256-9SQ4HzhoJ6CG2euYvMOOcJLCx3eqn3sDp5xDHoTUZzc='; script-src-attr 'none'; style-src-attr 'none'; object-src 'none'; connect-src 'none';base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer">
 <title>بوصلة القرار | نتائج اختبار المساعد المالي</title>
+<script>(()=>{const apply=()=>{try{document.documentElement.dataset.theme=localStorage.getItem('dec-theme')==='dark'?'dark':'light'}catch{}};apply();addEventListener('pageshow',apply);addEventListener('storage',e=>{if(e.key==='dec-theme')apply()})})();</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#172f35;font-family:Tahoma,Arial,sans-serif;font-size:18px;line-height:1.84}
 header{background:#122f32;color:#fff;border-bottom:4px solid #e6b863}main,.top{max-width:940px;margin:auto;padding:clamp(18px,5vw,50px)}
@@ -15,6 +16,22 @@ nav,footer{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}small{col
 p{margin-block:10px}footer{font-size:.95em}
 @media(max-width:550px){body{font-size:16px}table{font-size:14px}td,th{padding:8px 5px}}
 @media print{header{color:#133!important;background:white}main,.top{padding:0}body{font-size:12pt}section{break-inside:avoid}nav,footer{display:none}header span,small{color:#254e50}th{color:#000}}
+
+@media screen {
+  html[data-theme=dark]{color-scheme:dark;background:#000}
+  html[data-theme=dark] body{background:#000;color:#eaf4f5}
+  html[data-theme=dark] header{background:#0d2227;border-color:#edc17c}
+  html[data-theme=dark] :is(h2,a){color:#84e8d3}
+  html[data-theme=dark] small{color:#bfd5da}
+  html[data-theme=dark] section{border-color:#385257}
+  html[data-theme=dark] aside{border-color:#f1c47c;color:#d6e6e9}
+  html[data-theme=dark] table{background:#101b20}
+  html[data-theme=dark] :is(td,th){border-color:#3b5459}
+  html[data-theme=dark] th{background:#1a3439;color:#ffdfad}
+  html[data-theme=dark] tbody tr:nth-child(even){background:#16282e}
+  html[data-theme=dark] tr.total{background:#16413b!important;color:#a6f4e4}
+  html[data-theme=dark] a:focus-visible{outline:3px solid #ffe1a0;outline-offset:3px}
+}
 </style></head>
 <body>
 <header><div class="top"><span>بوصلة القرار &nbsp; | &nbsp; <bdi>DEC-03</bdi></span>
