@@ -2,7 +2,7 @@
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'sha256-mkmd5QN0oS02kAxlV33FHvu1VgJRLaadUYT/zZtLcxc='; script-src 'sha256-9SQ4HzhoJ6CG2euYvMOOcJLCx3eqn3sDp5xDHoTUZzc='; script-src-attr 'none'; style-src-attr 'none'; object-src 'none'; connect-src 'none';base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'sha256-EpvaWk+ErtqWmJcFbda8vawqxDHccjO8Chga9uxShMg='; script-src 'sha256-9SQ4HzhoJ6CG2euYvMOOcJLCx3eqn3sDp5xDHoTUZzc='; script-src-attr 'none'; style-src-attr 'none'; object-src 'none'; connect-src 'none';base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer">
 <title>بوصلة القرار | Decision Compass · مراجعة الأدلة والمذكرات المالية</title>
 <script>(()=>{const apply=()=>{try{document.documentElement.dataset.theme=localStorage.getItem('dec-theme')==='dark'?'dark':'light'}catch{}};apply();addEventListener('pageshow',apply);addEventListener('storage',e=>{if(e.key==='dec-theme')apply()})})();</script>
 <style>
@@ -62,6 +62,23 @@ p{margin-block:10px}footer{font-size:.95em}
   .top a.home{color:#f5d294;display:inline-flex;align-items:center;gap:.8em;flex-wrap:wrap}
   .home bdi{font:700 1.05rem Georgia,serif}
   @media(max-width:550px){main section{margin-inline:-9px}table{overflow-wrap:anywhere}}
+}
+@media screen{
+  body{background:#f6f4ee;color:#192f33}
+  header{background:radial-gradient(ellipse at 8% 90%,#17474d 0,transparent 54%),#082629;border-color:#c49a52}
+  header .top{padding-bottom:1.8rem}
+  header .home:before{display:none}
+  header nav a{border-color:#497278;color:#fff;padding-block:.55rem}
+  header nav a:hover,header nav a:focus-visible{background:#f5d294}
+  h2,main a,footer a{color:#096864}
+  main{counter-reset:guide}
+  main section{counter-increment:guide;box-shadow:0 4px 14px #08262908}
+  main section h2::before{content:counter(guide,decimal-leading-zero);display:inline-block;font:700 1.05rem Georgia,serif;border-inline-end:2px solid #c49a52;color:#79521c;padding-inline-end:.6rem;margin-inline-end:.6rem}
+  main section aside{background:#e8f2ef;border-radius:.6rem;border-color:#c49a52;padding:.9rem 1.1rem}
+  main section>p>a:only-child{display:inline-flex;align-items:center;min-height:44px;text-decoration-thickness:1px}
+  main section:target{box-shadow:inset -4px 0 #c49a52}
+  html[data-theme=dark] main section h2:before{color:#ffcf83}
+  html[data-theme=dark] main section aside{background:#1a2b2e}
 }
 </style></head>
 <body>
