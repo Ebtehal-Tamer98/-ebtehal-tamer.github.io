@@ -2,9 +2,36 @@
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'sha256-EpvaWk+ErtqWmJcFbda8vawqxDHccjO8Chga9uxShMg='; script-src 'sha256-9SQ4HzhoJ6CG2euYvMOOcJLCx3eqn3sDp5xDHoTUZzc='; script-src-attr 'none'; style-src-attr 'none'; object-src 'none'; connect-src 'none';base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'sha256-CWMXShL5sFPd4yF4iquIS99HuVkT/LXNvhk1sYHlMYk='; script-src 'sha256-G1qMzdSH6JG2t4FJaHhoq+R05ors9pzSFBNHqvox/Uo='; script-src-attr 'none'; style-src-attr 'none'; object-src 'none'; connect-src 'none';base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer">
 <title>بوصلة القرار | Decision Compass · مراجعة الأدلة والمذكرات المالية</title>
-<script>(()=>{const apply=()=>{try{document.documentElement.dataset.theme=localStorage.getItem('dec-theme')==='dark'?'dark':'light'}catch{}};apply();addEventListener('pageshow',apply);addEventListener('storage',e=>{if(e.key==='dec-theme')apply()})})();</script>
+<script>(()=>{
+ const root=document.documentElement;
+ const media=matchMedia("(prefers-color-scheme: dark)");
+ const show=theme=>{
+   root.dataset.theme=theme;
+   const toggle=document.querySelector("[data-switch]");
+   if(toggle)toggle.textContent=theme==="dark"?"المظهر الفاتح":"المظهر الداكن";
+ };
+ const sync=()=>{
+   let pref;
+   try{pref=localStorage.getItem("dec-theme")}catch{}
+   show(pref==="light"||pref==="dark"?pref:media.matches?"dark":"light");
+ };
+ sync();
+ addEventListener("DOMContentLoaded",()=>{
+   sync();
+   const toggle=document.querySelector("[data-switch]");
+   toggle.hidden=false;
+   toggle.addEventListener("click",()=>{
+     const next=root.dataset.theme==="dark"?"light":"dark";
+     show(next);
+     try{localStorage.setItem("dec-theme",next)}catch{}
+   });
+ });
+ addEventListener("pageshow",sync);
+ media.addEventListener("change",sync);
+ addEventListener("storage",e=>{if(!e.key||e.key==="dec-theme")sync()});
+})();</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#192f33;font-family:Tahoma,Arial,sans-serif;font-size:18px;line-height:1.84}
 header{background:#0a242a;color:#fff;border-bottom:4px solid #c49a52}main,.top{max-width:940px;margin:auto;padding:clamp(18px,5vw,50px)}
@@ -80,9 +107,30 @@ p{margin-block:10px}footer{font-size:.95em}
   html[data-theme=dark] main section h2:before{color:#ffcf83}
   html[data-theme=dark] main section aside{background:#1a2b2e}
 }
+@media screen{
+  .guide-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  header .guide-brand .home{flex-wrap:wrap;gap:1px 10px}
+  .guide-brand button{font:600 15px/1.5 Tahoma,Arial,sans-serif;color:white;background:transparent;
+    border:1px solid #849fa4;border-radius:9px;min-height:44px;padding:7px 14px;cursor:pointer}
+  .guide-brand button:hover{background:#f5d294;color:#082629}
+  header :is(button,a):focus-visible{outline:3px solid #f5d294;outline-offset:3px}
+  main a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  html[data-theme=dark] header nav a{color:#edf5f4}
+  html[data-theme=dark] header nav a:is(:hover,:focus-visible){color:#09272a;background:#f5d294}
+  section p:has(a+a){display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  footer a{min-height:44px;display:inline-flex;align-items:center}
+}
+@media screen and (max-width:540px){
+  header .guide-brand .home{flex-direction:column;align-items:flex-start;line-height:1.4}
+  header .guide-brand .home bdi{font-size:13px;letter-spacing:.03em}
+  main section p:has(a+a){display:grid;gap:7px;font-size:0}
+  main section p:has(a+a) a{font-size:16px;min-height:44px;display:flex;align-items:center}
+  footer{flex-direction:column;align-items:start}
+}
+@media print{[data-switch]{display:none}}
 </style></head>
 <body>
-<header><div class="top"><a class="home" href="./">بوصلة القرار <bdi lang="en">Decision Compass</bdi></a>
+<header><div class="top"><div class="guide-brand"><a class="home" href="./">بوصلة القرار <bdi lang="en">Decision Compass</bdi></a><button type="button" data-switch hidden>المظهر الداكن</button></div>
 <h1>مراجعة الأدلة والمذكرات المالية</h1>
 <small>دليل المحلّل للتحقق من الأرقام ومصادرها قبل اعتماد المذكرة</small>
 <nav><a href="#conversation">مراجعة الإجابة</a><a href="#retrieval">تتبّع المصدر</a><a href="#reports">تقارير الوزارة</a><a href="#memo">المذكرة والأثر</a></nav>
