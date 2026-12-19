@@ -2,17 +2,17 @@
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'sha256-nkXGwUAJ8iZXIJdg99pfqBAUJgAhMPtxU5hYalJMzuM='; script-src 'sha256-9SQ4HzhoJ6CG2euYvMOOcJLCx3eqn3sDp5xDHoTUZzc='; script-src-attr 'none'; style-src-attr 'none'; object-src 'none'; connect-src 'none';base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer">
-<title>بوصلة القرار | مراجعة الأدلة والمذكرات المالية</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'sha256-mkmd5QN0oS02kAxlV33FHvu1VgJRLaadUYT/zZtLcxc='; script-src 'sha256-9SQ4HzhoJ6CG2euYvMOOcJLCx3eqn3sDp5xDHoTUZzc='; script-src-attr 'none'; style-src-attr 'none'; object-src 'none'; connect-src 'none';base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer">
+<title>بوصلة القرار | Decision Compass · مراجعة الأدلة والمذكرات المالية</title>
 <script>(()=>{const apply=()=>{try{document.documentElement.dataset.theme=localStorage.getItem('dec-theme')==='dark'?'dark':'light'}catch{}};apply();addEventListener('pageshow',apply);addEventListener('storage',e=>{if(e.key==='dec-theme')apply()})})();</script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff;color:#172f35;font-family:Tahoma,Arial,sans-serif;font-size:18px;line-height:1.84}
-header{background:#122f32;color:#fff;border-bottom:4px solid #e6b863}main,.top{max-width:940px;margin:auto;padding:clamp(18px,5vw,50px)}
-header span,header a{color:#7fede0}h1,h2,h3{line-height:1.4;margin:.6em 0 .4em}h1{font-size:clamp(26px,5vw,38px)}h2{color:#09675b;font-size:clamp(23px,4vw,29px);margin-top:0}
+*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#192f33;font-family:Tahoma,Arial,sans-serif;font-size:18px;line-height:1.84}
+header{background:#0a242a;color:#fff;border-bottom:4px solid #c49a52}main,.top{max-width:940px;margin:auto;padding:clamp(18px,5vw,50px)}
+header span,header a{color:#7fede0}h1,h2,h3{line-height:1.4;margin:.6em 0 .4em}h1{font-size:clamp(26px,5vw,38px)}h2{color:#096864;font-size:clamp(23px,4vw,29px);margin-top:0}
 section{margin-bottom:36px;padding-bottom:30px;border-bottom:1px solid #b9d1cd;scroll-margin-top:18px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;line-height:1.6;margin:20px 0}th,td{padding:11px;border-bottom:1px solid #bdd0cf}
-th{background:#153d3e;color:white}tbody tr:nth-child(even){background:#f1f7f5}tr.total{background:#d2f0e5!important;font-weight:bold}
-nav,footer{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}small{color:#c5dedb}a{color:#0b685e;font-weight:bold;text-decoration-thickness:1px;text-underline-offset:4px}aside{border-inline-start:4px solid #b2873d;padding-inline-start:16px;margin-top:20px}
+th{background:#163b47;color:white}tbody tr:nth-child(even){background:#f1f7f5}tr.total{background:#d2f0e5!important;font-weight:bold}
+nav,footer{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}small{color:#c5dedb}a{color:#096864;font-weight:bold;text-decoration-thickness:1px;text-underline-offset:4px}aside{border-inline-start:4px solid #b2873d;padding-inline-start:16px;margin-top:20px}
 p{margin-block:10px}footer{font-size:.95em}
 @media(max-width:550px){body{font-size:16px}table{font-size:14px}td,th{padding:8px 5px}}
 @media print{header{color:#133!important;background:white}main,.top{padding:0}body{font-size:12pt}section{break-inside:avoid}nav,footer{display:none}header span,small{color:#254e50}th{color:#000}}
@@ -20,7 +20,7 @@ p{margin-block:10px}footer{font-size:.95em}
 @media screen {
   html[data-theme=dark]{color-scheme:dark;background:#000}
   html[data-theme=dark] body{background:#000;color:#e9eef3}
-  html[data-theme=dark] header{background:#12181f;border-color:#e5b568}
+  html[data-theme=dark] header{background:#080b0c;border-color:#e5b568}
   html[data-theme=dark] :is(h2,a){color:#89e4d2}
   html[data-theme=dark] small{color:#c2cdd9}
   html[data-theme=dark] section{border-color:#394655}
@@ -55,9 +55,17 @@ p{margin-block:10px}footer{font-size:.95em}
   header nav{display:grid;grid-template-columns:1fr 1fr;text-align:center}
   header nav a{padding-inline:6px;font-size:.9rem}
 }
+@media screen{
+  main section{padding:clamp(14px,3vw,28px);margin-bottom:22px;background:white;border-radius:14px;border:1px solid #dadfd9}
+  html[data-theme=dark] main section{background:#10191b;border-color:#30464a}
+  a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+  .top a.home{color:#f5d294;display:inline-flex;align-items:center;gap:.8em;flex-wrap:wrap}
+  .home bdi{font:700 1.05rem Georgia,serif}
+  @media(max-width:550px){main section{margin-inline:-9px}table{overflow-wrap:anywhere}}
+}
 </style></head>
 <body>
-<header><div class="top"><a class="home" href="./">بوصلة القرار</a>
+<header><div class="top"><a class="home" href="./">بوصلة القرار <bdi lang="en">Decision Compass</bdi></a>
 <h1>مراجعة الأدلة والمذكرات المالية</h1>
 <small>دليل المحلّل للتحقق من الأرقام ومصادرها قبل اعتماد المذكرة</small>
 <nav><a href="#conversation">مراجعة الإجابة</a><a href="#retrieval">تتبّع المصدر</a><a href="#reports">تقارير الوزارة</a><a href="#memo">المذكرة والأثر</a></nav>
@@ -89,5 +97,5 @@ p{margin-block:10px}footer{font-size:.95em}
 <p>تقارن التجربة عمل المحلل بالطريقتين. تستهدف خفض زمن الإعداد 30% على الأقل دون زيادة زمن المراجعة، مع صحة 95% من الإحالات ومطابقة كل الأرقام الحرجة.</p>
 <p><a href="./#dash/policy">حرّر المذكرة باللغتين</a> · <a href="./#suite/pilot">افتح قياس التجربة</a> · <a href="./#dash/value">احسب تكلفة المذكرة</a></p>
 </section>
-<footer><a href="./">بوصلة القرار</a><a href="./#suite/ask">فتح المساعد المالي</a><a href="./#dash/policy">تحرير مذكرة السياسات</a></footer>
+<footer><a href="./">بوصلة القرار <bdi lang="en">Decision Compass</bdi></a><a href="./#suite/ask">فتح المساعد المالي</a><a href="./#dash/policy">تحرير مذكرة السياسات</a></footer>
 </main></body></html>
